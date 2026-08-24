@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Batalla de Bots 3D</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="panel">
+      <h1>Batalla de Bots 3D</h1>
+      <p>Versión V13 · captura la bandera, mapa gigante y combate de vehículos.</p>
+
+      <label>Mapa</label>
+      <select id="mapSelect">
+        <option value="forest">Bosque y colinas</option>
+        <option value="mountain">Base de montaña con vehículos</option>
+      </select>
+
+      <label>Bots por equipo</label>
+      <select id="botCount">
+        <option value="10">10 vs 10</option>
+        <option value="20">20 vs 20</option>
+        <option value="30" selected>30 vs 30</option>
+      </select>
+
+      <label>Calidad</label>
+      <select id="quality">
+        <option value="low" selected>Baja</option>
+        <option value="medium">Media</option>
+        <option value="high">Alta</option>
+      </select>
+
+      <button id="playBtn">Jugar</button>
+      <button id="arsenalBtn">Arsenal</button>
+
+      <div class="info">
+        Mapa: Base de montaña enorme y más realista<br>
+        Arma: AK-47 mejorado y estable<br>
+        Bots: Más rápidos y letales<br>
+        Vista: Primera persona
+      </div>
+    </div>
+  </div>
+
+  <div id="arsenal" class="screen hidden">
+    <div class="panel">
+      <h2>Arsenal</h2>
+      <p>Rifle básico · 30 balas.</p>
+      <button id="backBtn">Volver</button>
+    </div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div id="renderHost"></div>
+
+    <div id="hud">
+      <span>AZUL <b id="blueScore">0</b></span>
+      <span id="status">Vida 100 · Munición 30</span>
+      <span>ROJO <b id="redScore">0</b></span>
+    </div>
+
+    <div id="crosshair">+</div>
+
+    <div id="help">
+      WASD: mover · E: entrar/salir vehículo · Espacio: saltar · C: agacharse · Mouse: mirar · Clic: disparar · R: recargar · ESC: menú
+    </div>
+
+    <div id="mobileControls">
+      <div id="joystick" aria-label="Joystick de movimiento">
+        <div id="joystickKnob"></div>
+      </div>
+      <div class="actionButtons">
+  <button id="crouchBtn">AGACHAR</button>
+  <button id="jumpBtn">SALTAR</button>
+  <button id="vehicleBtn">USAR VEHÍCULO</button>
+  <button id="aimBtn">APUNTAR</button>
+  <button id="fireBtn">DISPARAR</button>
+  <button id="weaponSwitchBtn">CAMBIAR: LANZACOHETES</button>
+  <div id="tankWeaponControls">
+    <button id="tankCannonBtn">💥 CAÑÓN</button>
+    <button id="tankMgBtn">🔥 AMETRALLADORA</button>
+  </div>
+  <div id="heliVerticalControls">
+    <button id="heliUpBtn">⬆️ SUBIR</button>
+    <button id="heliDownBtn">⬇️ BAJAR</button>
+  </div>
+</div>
+    </div>
+    <button id="tankExitBtn">SALIR DEL TANQUE</button>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="game.js"></script>
+<script>
+const wsb=document.getElementById("weaponSwitchBtn");if(wsb){wsb.addEventListener("pointerdown",e=>{e.preventDefault();if(activeVehicle)return;playerWeaponMode=playerWeaponMode==="rifle"?"launcher":"rifle";updateWeaponSwitchUI();});}
+</script>
+</body>
+</html>

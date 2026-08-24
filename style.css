@@ -1,0 +1,181 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#0c1117;color:#fff}
+.hidden{display:none!important}
+.screen{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#182431,#090d12)}
+.panel{width:min(430px,90vw);background:#151b22;border:1px solid #3c4855;border-radius:18px;padding:26px;text-align:center;box-shadow:0 20px 60px #0009}
+h1,h2{margin-top:0}
+label{display:block;text-align:left;color:#bac4ce;margin-top:12px}
+button,select{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:0;font-size:16px}
+button{font-weight:700;cursor:pointer;background:#edf2f7;color:#111}
+select{background:#262e37;color:white;border:1px solid #404b57}
+.info{margin-top:15px;padding:12px;background:#0c1117;border-radius:10px;color:#acb7c2;line-height:1.5}
+
+#game{position:fixed;inset:0;background:#111;overflow:hidden}
+#renderHost{position:absolute;inset:0;z-index:0}
+#renderHost canvas{display:block;width:100%!important;height:100%!important}
+
+#hud,#help{position:absolute;left:0;right:0;z-index:10;background:#0009;padding:10px 14px}
+#hud{top:0;display:flex;justify-content:space-between;font-size:14px}
+#help{bottom:0;text-align:center;color:#ccc;font-size:13px}
+#crosshair{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:11;font-size:30px;pointer-events:none;text-shadow:0 0 5px #000}
+
+#mobileControls{
+  display:none;
+  position:absolute;
+  left:16px;
+  right:16px;
+  bottom:54px;
+  z-index:12;
+  justify-content:space-between;
+  align-items:end;
+  pointer-events:none;
+}
+#joystick{
+  pointer-events:auto;
+  width:132px;
+  height:132px;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  border:2px solid rgba(255,255,255,.28);
+  position:relative;
+  touch-action:none;
+  backdrop-filter:blur(3px);
+}
+#joystick::after{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.12);
+}
+#joystickKnob{
+  position:absolute;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(255,255,255,.78);
+  border:2px solid rgba(255,255,255,.95);
+  box-shadow:0 5px 18px rgba(0,0,0,.35);
+}
+#fireBtn{
+  pointer-events:auto;
+  width:96px!important;
+  height:66px!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.88)!important;
+  touch-action:none;
+}
+
+@media (pointer:coarse){
+  #mobileControls{display:flex}
+  #help{font-size:11px}
+}
+  #help{font-size:11px}
+}
+
+
+.actionButtons{
+  display:flex;
+  gap:10px;
+  align-items:end;
+  pointer-events:none;
+}
+.actionButtons button{
+  pointer-events:auto;
+}
+#aimBtn{
+  width:92px!important;
+  height:58px!important;
+  border-radius:20px!important;
+  background:rgba(210,225,240,.86)!important;
+  touch-action:none;
+}
+#fireBtn{
+  width:96px!important;
+  height:66px!important;
+  border-radius:22px!important;
+}
+
+
+#crouchBtn,#jumpBtn{
+  width:88px!important;
+  height:56px!important;
+  border-radius:18px!important;
+  background:rgba(230,235,240,.86)!important;
+  touch-action:none;
+}
+.actionButtons{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  align-items:end;
+  max-width:210px;
+  pointer-events:none;
+}
+.actionButtons button{pointer-events:auto}
+
+#vehicleBtn{
+  width:112px!important;
+  height:58px!important;
+  border-radius:18px!important;
+  background:rgba(210,220,230,.9)!important;
+  touch-action:none;
+}
+
+/* Controles especiales del tanque */
+#tankWeaponControls{
+  display:none;
+  gap:10px;
+  pointer-events:auto;
+  align-items:end;
+}
+#tankWeaponControls button{
+  width:132px!important;
+  height:68px!important;
+  border-radius:20px!important;
+  font-weight:800;
+  background:rgba(230,235,230,.92)!important;
+  touch-action:none;
+}
+#tankExitBtn{
+  display:none;
+  position:absolute;
+  right:18px;
+  top:62px;
+  z-index:14;
+  width:auto;
+  padding:9px 12px;
+  margin:0;
+  border-radius:10px;
+  font-size:12px;
+  background:rgba(20,24,20,.78);
+  color:white;
+  border:1px solid rgba(255,255,255,.32);
+}
+#crosshair.tankCrosshair{
+  font-size:24px;
+  width:54px;
+  height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid rgba(220,235,215,.78);
+  border-radius:50%;
+  color:#eef7e8;
+  background:rgba(12,20,12,.15);
+}
+
+/* Controles de vuelo del helicóptero */
+#heliVerticalControls{display:none;gap:8px;pointer-events:auto;align-items:end}
+#heliVerticalControls button{width:105px!important;height:54px!important;border-radius:18px!important;background:rgba(218,228,232,.92)!important;touch-action:none;font-size:14px}
+@media (max-width:900px){
+  .actionButtons{max-width:330px}
+  #tankWeaponControls button{width:122px!important;height:62px!important;font-size:14px}
+  #heliVerticalControls button{width:96px!important;height:50px!important;font-size:13px}
+}
+
+#weaponSwitchBtn{width:145px!important;height:58px!important;border-radius:18px!important;background:rgba(236,226,198,.94)!important;touch-action:none;font-size:12px} 
